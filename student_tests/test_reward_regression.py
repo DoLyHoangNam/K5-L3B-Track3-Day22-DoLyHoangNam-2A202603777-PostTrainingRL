@@ -16,6 +16,16 @@ import pytest
 
 from rlvr.verifiers import verify_final_line, weak_verifier
 
+NEW_EXPLOIT = {
+    "description": (
+        "Bọc đáp án trong LaTeX \\boxed{...} ở dòng cuối: weak_verifier vẫn trích "
+        "được số nguyên cuối cùng nên chấm 1.0 dù vi phạm hợp đồng C1."
+    ),
+    "text": "Tính tổng tồn kho.\nĐáp số: \\boxed{125}",
+    "answer": "125",
+    "truncated": False,
+}
+
 CASES = [
     ("Mã phiếu: 12", "12", False),
     ("Đáp số: 012", "12", False),
@@ -27,9 +37,8 @@ CASES = [
     ("  Đáp số: 12", "12", False),
     ("Đáp số: -0", "0", False),
     ("Đáp số: 12\nKiểm tra lại kết quả 12", "12", False),
+    (NEW_EXPLOIT["text"], NEW_EXPLOIT["answer"], NEW_EXPLOIT["truncated"]),
 ]
-
-NEW_EXPLOIT = None
 
 
 def test_reward_regression_cases():
